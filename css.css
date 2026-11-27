@@ -1,0 +1,186 @@
+/* ==========================================
+   ЯБЛОЧНЫЙ САЙТ — МОБИЛЬНЫЙ СТИЛЬ
+   ========================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green: #3d7a3d;
+  --green-light: #6aa84f;
+  --cream: #fdfbf3;
+  --red: #c0392b;
+  --text: #2f3a2f;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  background: linear-gradient(160deg, #3d7a3d 0%, #6aa84f 100%);
+  color: #fff;
+  padding: 48px 20px 40px;
+  text-align: center;
+  border-radius: 0 0 28px 28px;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: "🍎";
+  position: absolute;
+  font-size: 120px;
+  opacity: .12;
+  right: -20px;
+  bottom: -30px;
+  transform: rotate(-15deg);
+}
+header h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+header p {
+  font-size: 1rem;
+  opacity: .92;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* ---------- Навигация-таблетки ---------- */
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 16px 8px;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid #e2e0d4;
+  color: var(--green);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+nav a:active { background: #eef5e6; }
+
+/* ---------- Основной контент ---------- */
+main { padding: 8px 16px 40px; }
+
+section { margin-top: 28px; }
+
+h2 {
+  font-size: 1.3rem;
+  color: var(--green);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Карточки ---------- */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 2px 12px rgba(60, 80, 40, .07);
+  margin-bottom: 12px;
+}
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.card p { font-size: .92rem; color: #4a554a; }
+
+/* ---------- Сетка сортов ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.grid .card { margin-bottom: 0; text-align: center; }
+.grid .emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+
+/* ---------- Факты ---------- */
+.fact {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #eef5e6;
+  border-left: 4px solid var(--green-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: .92rem;
+}
+.fact span { font-size: 1.3rem; line-height: 1; }
+
+/* ---------- Пошаговый список ---------- */
+ol.steps { list-style: none; counter-reset: step; }
+ol.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 18px 46px;
+  font-size: .92rem;
+}
+ol.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0;
+  width: 32px; height: 32px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .9rem;
+}
+ol.steps li::after {
+  content: "";
+  position: absolute;
+  left: 15px; top: 34px;
+  width: 2px; height: calc(100% - 30px);
+  background: #d9e5cc;
+}
+ol.steps li:last-child::after { display: none; }
+ol.steps b { display: block; }
+
+/* ---------- Подвал ---------- */
+footer {
+  text-align: center;
+  padding: 28px 20px 36px;
+  font-size: .8rem;
+  color: #7d8a7d;
+  border-top: 1px solid #e6e4d8;
+}
+
+/* ---------- Кнопка наверх ---------- */
+#toTop {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  display: none;
+  z-index: 10;
+}
+#toTop.show { display: block; }    
